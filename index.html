@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YAY! It's BOGO</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: white;
+            max-width: 600px;
+            width: 100%;
+            padding: 40px 30px;
+            border-radius: 8px;
+        }
+
+        .title {
+            text-align: center;
+            color: #FF6B9D;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .title::before,
+        .title::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 25%;
+            height: 1px;
+            background: #e0e0e0;
+        }
+
+        .title::before {
+            left: 0;
+        }
+
+        .title::after {
+            right: 0;
+        }
+
+        .option-box {
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            background: white;
+        }
+
+        .option-box:hover {
+            border-color: #FF6B9D;
+        }
+
+        .option-box.selected {
+            border-color: #FF6B9D;
+            background: #FFF5F8;
+        }
+
+        .option-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .option-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .radio-button {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #d0d0d0;
+            border-radius: 50%;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .option-box.selected .radio-button {
+            border-color: #FF6B9D;
+        }
+
+        .option-box.selected .radio-button::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 10px;
+            height: 10px;
+            background: #FF6B9D;
+            border-radius: 50%;
+        }
+
+        .option-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .unit-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .discount-badge {
+            background: #FF6B9D;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .option-right {
+            text-align: right;
+        }
+
+        .price {
+            font-size: 22px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .original-price {
+            font-size: 14px;
+            color: #999;
+            text-decoration: line-through;
+            margin-top: 2px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #666;
+            margin-top: 4px;
+            margin-left: 35px;
+        }
+
+        .most-popular-badge {
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: #FF6B9D;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .expanded-content {
+            margin-top: 20px;
+            margin-left: 35px;
+            display: none;
+        }
+
+        .option-box.selected .expanded-content {
+            display: block;
+        }
+
+        .dropdown-row {
+            display: grid;
+            grid-template-columns: 40px 1fr 1fr;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .row-label {
+            font-size: 14px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .dropdown-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .dropdown-label {
+            font-size: 13px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d0d0d0;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #333;
+            background: white;
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            padding-right: 35px;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #FF6B9D;
+        }
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 25px;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .free-delivery {
+            color: #FF6B9D;
+            font-weight: 600;
+        }
+
+        .total {
+            color: #333;
+            font-weight: 700;
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            background: #FF6B9D;
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .add-to-cart-btn:hover {
+            background: #FF5589;
+        }
+
+        .add-to-cart-btn:active {
+            transform: scale(0.98);
+        }
+
+        .powered-by {
+            text-align: center;
+            color: #999;
+            font-size: 13px;
+            margin-top: 15px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">YAY! It's BOGO</h1>
+
+        <div class="option-box" data-option="1" data-price="10.00">
+            <div class="option-header">
+                <div class="option-left">
+                    <div class="radio-button"></div>
+                    <div class="option-info">
+                        <span class="unit-text">1 Unit</span>
+                        <span class="discount-badge">10% Off</span>
+                    </div>
+                </div>
+                <div class="option-right">
+                    <div class="price">$10.00 USD</div>
+                    <div class="original-price">$24.00 USD</div>
+                </div>
+            </div>
+            <div class="subtitle">Standard Price</div>
+        </div>
+
+        <div class="option-box selected" data-option="2" data-price="18.00">
+            <span class="most-popular-badge">MOST POPULAR</span>
+            <div class="option-header">
+                <div class="option-left">
+                    <div class="radio-button"></div>
+                    <div class="option-info">
+                        <span class="unit-text">2 Unit</span>
+                        <span class="discount-badge">20% Off</span>
+                    </div>
+                </div>
+                <div class="option-right">
+                    <div class="price">$18.00 USD</div>
+                    <div class="original-price">$24.00 USD</div>
+                </div>
+            </div>
+            <div class="expanded-content">
+                <div class="dropdown-row">
+                    <span class="row-label">#1</span>
+                    <div class="dropdown-group">
+                        <label class="dropdown-label">Size</label>
+                        <select>
+                            <option>S</option>
+                            <option>M</option>
+                            <option>L</option>
+                            <option>XL</option>
+                        </select>
+                    </div>
+                    <div class="dropdown-group">
+                        <label class="dropdown-label">Colour</label>
+                        <select>
+                            <option>Black</option>
+                            <option>White</option>
+                            <option>Blue</option>
+                            <option>Red</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="dropdown-row">
+                    <span class="row-label">#2</span>
+                    <div class="dropdown-group">
+                        <label class="dropdown-label">Size</label>
+                        <select>
+                            <option>S</option>
+                            <option>M</option>
+                            <option>L</option>
+                            <option>XL</option>
+                        </select>
+                    </div>
+                    <div class="dropdown-group">
+                        <label class="dropdown-label">Colour</label>
+                        <select>
+                            <option>Colour</option>
+                            <option>Black</option>
+                            <option>White</option>
+                            <option>Blue</option>
+                            <option>Red</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="option-box" data-option="3" data-price="24.00">
+            <div class="option-header">
+                <div class="option-left">
+                    <div class="radio-button"></div>
+                    <div class="option-info">
+                        <span class="unit-text">3 Unit</span>
+                        <span class="discount-badge">30% Off</span>
+                    </div>
+                </div>
+                <div class="option-right">
+                    <div class="price">$24.00 USD</div>
+                    <div class="original-price">$24.00 USD</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <span class="free-delivery">Free Delivery</span>
+            <span class="total">Total : <span id="totalPrice">$18.00 USD</span></span>
+        </div>
+
+        <button class="add-to-cart-btn">
+            <span>+</span>
+            <span>Add to Cart</span>
+        </button>
+
+        <div class="powered-by">@ Powered by Pumper</div>
+    </div>
+
+    <script>
+        const optionBoxes = document.querySelectorAll('.option-box');
+        const totalPriceElement = document.getElementById('totalPrice');
+
+        optionBoxes.forEach(box => {
+            box.addEventListener('click', function() {
+                optionBoxes.forEach(b => b.classList.remove('selected'));
+                this.classList.add('selected');
+                
+                const price = this.getAttribute('data-price');
+                totalPriceElement.textContent = `$${price} USD`;
+            });
+        });
+    </script>
+</body>
+</html>
